@@ -1,0 +1,14 @@
+{
+  "name": "ibes-car-rental",
+  "repo": "IBES",
+  "domain": "ibescarrental.com",
+  "staging_domain": "staging.ibescarrental.com",
+  "cpanel_user": "",
+  "php": "8.3",
+  "database": true,
+  "admin": true,
+  "exceptions": [
+    { "name": "hq-rentals", "why": "HQ Rentals booking widget on /reservation (script and frame from ibes-car-rental-and-taxi-service.hqrentals.app; hosts listed in config csp)" },
+    { "name": "hcaptcha", "why": "hCaptcha spam check on the contact and taxi forms, as on the old site (js.hcaptcha.com; hosts listed in config csp)" }
+  ]
+}
