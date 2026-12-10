@@ -1,3 +1,19 @@
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+</IfModule>
+
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase Request_URI "^/build/assets/" BUILD_CACHE=1
+    SetEnvIfNoCase Request_URI "^/assets/" STATIC_CACHE=1
+    SetEnvIfNoCase Request_URI "^/gallery/" GALLERY_CACHE=1
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Cache-Control "public, max-age=31536000, immutable" env=BUILD_CACHE
+    Header always set Cache-Control "public, max-age=2592000" env=STATIC_CACHE
+    Header always set Cache-Control "public, max-age=31536000, immutable" env=GALLERY_CACHE
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
