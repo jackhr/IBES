@@ -677,3 +677,54 @@
         width    : 70px;
     }
 }
+
+.reservation-maintenance {
+    max-width       : 720px;
+    width           : 100%;
+    margin          : 0 auto;
+    padding         : 48px 40px;
+    text-align      : center;
+    background-color: #fff;
+    border-top      : solid 4px var(--primary);
+    box-shadow      : 0 0 12px 6px rgba(var(--primary-rgb-vals), .12);
+    border-radius   : 4px;
+}
+
+.reservation-maintenance__badge {
+    display       : inline-block;
+    margin-bottom : 16px;
+    padding       : 6px 12px;
+    font-size     : 12px;
+    font-weight   : 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color         : var(--white);
+    background    : var(--primary);
+    border-radius : 2px;
+}
+
+.reservation-maintenance h2 {
+    margin   : 0 0 20px;
+    font-size: 26px;
+}
+
+.reservation-maintenance p {
+    margin     : 0 0 14px;
+    line-height: 1.6;
+}
+
+.reservation-maintenance a {
+    color      : var(--primary);
+    font-weight: 600;
+}
+
+.reservation-maintenance__note {
+    margin-top: 24px !important;
+    font-style: italic;
+}
+
+@media screen and (max-width: 768px) {
+    .reservation-maintenance {
+        padding: 32px 20px;
+    }
+}

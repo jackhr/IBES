@@ -54,6 +54,11 @@
         }
     </script>
     @endverbatim
+    <script>
+        window.__APP_CONFIG__ = @json([
+            'reservationMaintenance' => (bool) config('client.reservation_maintenance'),
+        ]);
+    </script>
     @vite('src/main.tsx')
 </head>
 <body>

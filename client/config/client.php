@@ -10,6 +10,7 @@ return [
     'debugging_email_string' => env('DEBUGGING_EMAIL_STRING'),
     'destroy_session_after_ordering' => (bool) env('DESTROY_SESSION_AFTER_ORDERING', true),
     'under_construction' => (bool) env('UNDER_CONSTRUCTION', false),
+    'reservation_maintenance' => (bool) env('RESERVATION_MAINTENANCE', false),
     'visitor_tracking_enabled' => (bool) env('VISITOR_TRACKING_ENABLED', true),
     'rate_limits' => [
         'default' => [
