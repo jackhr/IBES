@@ -90,16 +90,21 @@ function captcha_verify(string $token, string $ip): bool
         'remoteip' => $ip,
         'sitekey' => (string) Config::get('captcha.site_key'),
     ]);
-    $context = stream_context_create(['http' => [
-        'method' => 'POST',
-        'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-        'content' => $body,
-        'timeout' => 8,
-        'ignore_errors' => true,
-    ]]);
-    $response = @file_get_contents('https://api.hcaptcha.com/siteverify', false, $context);
-    if ($response === false) {
-        error_log('hCaptcha: siteverify could not be reached');
+    // curl, not file_get_contents(): the server has allow_url_fopen off (the old site turned it on in its own
+    // php.ini), and with it off every check failed closed, so no form could be sent.
+    $curl = curl_init('https://api.hcaptcha.com/siteverify');
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $body,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
+    ]);
+    $response = curl_exec($curl);
+    $error = curl_error($curl);
+    if (!is_string($response)) {
+        error_log('hCaptcha: siteverify could not be reached (' . $error . ')');
         return false;
     }
     $result = json_decode($response, true);
