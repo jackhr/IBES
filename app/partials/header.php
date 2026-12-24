@@ -4,7 +4,8 @@
  *   $page         short name: index, about, reservation, taxi, confirmation, contact, faq (also the <body> id)
  *   $title        the <title>
  *   $description  meta description
- *   $path         this page's URL, for the canonical tag ('' for the 404 page, which is noindex)
+ *   $path         this page's URL, for the canonical tag ('' for the 404 page, which is noindex; so is every page
+ *                 outside production)
  *   $styles       extra stylesheets in public/assets/css/ (optional), e.g. ['faq']
  *   $scripts      scripts from outside hosts (optional; each host must be allowed in config 'csp')
  *   $faqs         the FAQ list, on the FAQ page only (adds the FAQPage structured data)
@@ -12,7 +13,7 @@
 $company = (string) Core\Config::get('app.name');
 $styles = $styles ?? [];
 $scripts = $scripts ?? [];
-$noindex = $path === '';
+$noindex = $path === '' || !Core\Config::isProduction();
 $canonical = url($path === '' ? '/' : $path);
 $ogImage = url('/assets/img/misc/optimized/Freepik-whiteSUV-Palms-SandyBeach-Couple-09-1800.jpg');
 $base = url('/');
